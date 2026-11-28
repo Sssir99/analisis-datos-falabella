@@ -1,0 +1,40 @@
+name: Integracion continua
+
+# Se ejecuta en cada push a main y en cada pull request.
+# Revisa el estilo del codigo y corre las pruebas automaticas en dos versiones
+# de Python, para asegurar que el proyecto funciona en ambas.
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  revision:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - name: Descargar el codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      - name: Revisar el estilo del codigo (flake8)
+        run: python -m flake8 --max-line-length=110 app.py extraer_datos.py tests
+
+      - name: Correr las pruebas automaticas (pytest)
+        run: python -m pytest -v
