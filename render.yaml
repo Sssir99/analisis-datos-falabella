@@ -1,0 +1,13 @@
+# Configuracion del servicio en Render.
+# Render lee este archivo cuando el repositorio se conecta como "Blueprint".
+services:
+  - type: web
+    name: perfumes-lattafa
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1

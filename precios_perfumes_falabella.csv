@@ -1,6 +1,43 @@
-etiqueta,nombre,precio,precio_lista,descuento_%,calificacion,resenas,fecha_extraccion
-Khamrah (artículo),Perfume Khamrah Lattafa 100ml,119990,299000,59.9,4.5,322,2026-10-26
-Yara,Perfume Yara 100ml Lattafa,119990,299000,59.9,4.7,924,2026-10-26
-Asad,Perfume Asad Lattafa 100ml,119990,290000,58.6,4.7,130,2026-10-26
-Khamrah Qahwa,Perfume Khamrah Qahwa Lattafa 100ML,174990,299000,41.5,4.5,83,2026-10-26
-Eclaire,Perfume Eclaire Lattafa 100ML,119990,299000,59.9,3.9,77,2026-10-26
+etiqueta,nombre,precio,precio_lista,descuento_%,calificacion,resenas,fecha_extraccion,url
+Eclaire,Perfume Eclaire Lattafa 100ML,119900,299000,59.9,3.8,86,2026-11-27,https://www.falabella.com.co/falabella-co/product/133932084/perfume-eclaire-lattafa-100ml/133932085
+Khamrah,Perfume Khamrah Lattafa 100ml,119900,299000,59.9,4.5,353,2026-11-27,https://www.falabella.com.co/falabella-co/product/128762286/Perfume-Khamrah-Lattafa-100ml/128762287
+Yara,Perfume Yara 100ml Lattafa,119900,299000,59.9,4.7,942,2026-11-27,https://www.falabella.com.co/falabella-co/product/123834195/Perfume-Yara-100ml-Lattafa/123834196
+Asad,Perfume Asad Lattafa 100ml,119900,290000,58.7,4.6,149,2026-11-27,https://www.falabella.com.co/falabella-co/product/128762343/perfume-asad-lattafa-100ml/128762344
+Qaed Al Fursan,Perfume Qaed Al Fursan Lattafa 100ML.,149900,299000,49.9,3.9,18,2026-11-27,https://www.falabella.com.co/falabella-co/product/131017166/Perfume-Qaed-Al-Fursan-Lattafa-100ML/131017167
+Now Women Rave,Perfume Now Women Rave 100ML.,149900,299000,49.9,4.3,11,2026-11-27,https://www.falabella.com.co/falabella-co/product/146901199/Perfume-Now-Women-Rave-100ML/146901200
+Victoria,Perfume Victoria Lattafa 100ML,149990,299000,49.8,4.4,14,2026-11-27,https://www.falabella.com.co/falabella-co/product/141295328/Perfume-Victoria-Lattafa-100ML/141295329
+Qaed Al Fursan Unlimited,Perfume Qaed Al Fursan Unlimited Lattafa 100ML,155900,299000,47.9,4.7,7,2026-11-27,https://www.falabella.com.co/falabella-co/product/131017892/Perfume-Qaed-Al-Fursan-Unlimited-Lattafa-100ML/131017893
+Maahir Black,Perfume Maahir Black Lattafa 100ML,169900,299000,43.2,3.7,3,2026-11-27,https://www.falabella.com.co/falabella-co/product/135075066/Perfume-Maahir-Black-Lattafa-100ML/135075067
+Yara Candy,Perfume Yara Candy Lattafa 100ML,169990,299000,43.1,4.0,44,2026-11-27,https://www.falabella.com.co/falabella-co/product/138276033/Perfume-Yara-Candy-Lattafa-100ML/138276034
+Oud For Glory,Perfume Oud For Glory 100ml,169990,299000,43.1,4.4,221,2026-11-27,https://www.falabella.com.co/falabella-co/product/123467374/Perfume-Oud-For-Glory-100ml/123467375
+Badee Al Oud Noble Blush,Perfume Badee Al Oud Noble Blush 100ml,169990,299000,43.1,4.7,18,2026-11-27,https://www.falabella.com.co/falabella-co/product/139589474/Perfume-Badee-Al-Oud-Noble-Blush-100ml/139589475
+Ajwad Pink to Pink,Perfume Ajwad Pink to Pink Lattafa 60ml,169990,299000,43.1,3.7,3,2026-11-27,https://www.falabella.com.co/falabella-co/product/128550599/Perfume-Ajwad-Pink-to-Pink-Lattafa-60ml/128550600
+Yara Moi,Perfume Yara Moi 100ml,174900,299000,41.5,4.3,35,2026-11-27,https://www.falabella.com.co/falabella-co/product/123834326/Perfume-Yara-Moi-100ml/123834328
+Khamrah Dukhan,Perfume Khamrah Dukhan Lattafa 100ML,174990,299000,41.5,4.4,24,2026-11-27,https://www.falabella.com.co/falabella-co/product/143940005/Perfume-Khamrah-Dukhan-Lattafa-100ML/143940006
+Asad Elixir,Perfume Asad Elixir Lattafa 100ML,174990,299000,41.5,3.7,20,2026-11-27,https://www.falabella.com.co/falabella-co/product/150858732/perfume-asad-elixir-lattafa-100ml/150858733
+Khamrah Waha,Perfume Khamrah Waha 100 Ml,174990,399990,56.3,5.0,4,2026-11-27,https://www.falabella.com.co/falabella-co/product/155565594/perfume-khamrah-waha-100ml/155739495
+Yara Elixir,Perfume Yara Elixir Lattafa 100ML,174990,299000,41.5,3.6,10,2026-11-27,https://www.falabella.com.co/falabella-co/product/150858668/perfume-yara-elixir-lattafa-100ml/150858669
+Khamrah Qahwa,Perfume Khamrah Qahwa Lattafa 100ML,174990,299000,41.5,4.4,89,2026-11-27,https://www.falabella.com.co/falabella-co/product/131970078/Perfume-Khamrah-Qahwa-Lattafa-100ML/131970079
+Fakhar Platin,Perfume Fakhar Platin Lattafa 100ML,175990,299000,41.1,3.0,1,2026-11-27,https://www.falabella.com.co/falabella-co/product/148348555/Perfume-Fakhar-Platin-Lattafa-100ML/148348556
+Badee Al Oud Sublime,Perfume Badee Al Oud Sublime 100ml,179990,299000,39.8,4.3,110,2026-11-27,https://www.falabella.com.co/falabella-co/product/123834581/Perfume-Badee-Al-Oud-Sublime-100ml/123834583
+Ajwad,Perfume Ajwad Lattafa 60ml,179990,299000,39.8,4.9,31,2026-11-27,https://www.falabella.com.co/falabella-co/product/125067653/Perfume-Ajwad-Lattafa-60ml/125067655
+Badee Al Oud Honor & Glory,Perfume Badee Al Oud Honor & Glory Lattafa 100ml,179990,299000,39.8,4.4,50,2026-11-27,https://www.falabella.com.co/falabella-co/product/128550818/perfume-badee-al-oud-honor-glory-lattafa-100ml/128550819
+Cookie Crave,Perfume Cookie Crave Lattafa 75ML,189900,320000,40.7,,,2026-11-27,https://www.falabella.com.co/falabella-co/product/148109814/perfume-cookie-crave-lattafa-100ml/148109815
+Choco Overdose,Perfume Choco Overdose Lattafa 100ML,189900,320000,40.7,5.0,2,2026-11-27,https://www.falabella.com.co/falabella-co/product/148109770/perfume-choco-overdose-lattafa-100ml/148109772
+Asad Zanzibar,Perfume Asad Zanzibar 100ML,189900,290000,34.5,4.7,10,2026-11-27,https://www.falabella.com.co/falabella-co/product/130157916/Perfume-Asad-Zanzibar-100ML/130157917
+Habik Women,Perfume Habik Women Lattafa 100ML,189990,299000,36.5,1.0,1,2026-11-27,https://www.falabella.com.co/falabella-co/product/149000027/Perfume-Habik-Women-Lattafa-100ML/149000028
+Fakhar Rose,Perfume Fakhar Rose Lattafa 100ml,189990,299000,36.5,4.8,18,2026-11-27,https://www.falabella.com.co/falabella-co/product/128018410/Perfume-Fakhar-Rose-Lattafa-100ml/128018411
+Fakhar Gold Extrait,Perfume Fakhar Gold Extrait Lattafa 100ML,189990,299000,36.5,5.0,1,2026-11-27,https://www.falabella.com.co/falabella-co/product/138705146/perfume-fakhar-gold-extrait-lattafa-100ml/138705147
+Al Nashama,Perfume Al Nashama Lattafa 100ML,197900,290000,31.8,5.0,1,2026-11-27,https://www.falabella.com.co/falabella-co/product/146901925/perfume-al-nashama-lattafa-100ml/146901927
+Al Noble Safeer,Perfume Al Noble Safeer Lattafa 100ML,199900,299000,33.1,4.0,13,2026-11-27,https://www.falabella.com.co/falabella-co/product/131022114/Perfume-Al-Noble-Safeer-Lattafa-100ML/131022116
+Al Noble Ameer,Perfume Al Noble Ameer Lattafa 100ML,199900,299000,33.1,4.7,17,2026-11-27,https://www.falabella.com.co/falabella-co/product/131019347/Perfume-Al-Noble-Ameer-Lattafa-100ML/131019348
+Yara Tous,Perfume Yara Tous 100ml,199990,299000,33.1,4.1,48,2026-11-27,https://www.falabella.com.co/falabella-co/product/123834406/Perfume-Yara-Tous-100ml/123834407
+Mayar,Perfume Mayar Lattafa 100ml,199990,299000,33.1,4.5,42,2026-11-27,https://www.falabella.com.co/falabella-co/product/128048013/Perfume-Mayar-Lattafa-100ml/128048014
+Art Of Universe Unisex,Perfume Art Of Universe Unisex 100ML Lattafa.,199990,369900,45.9,2.2,15,2026-11-27,https://www.falabella.com.co/falabella-co/product/145468024/Perfume-Art-Of-Universe-Unisex-100ML-Lattafa/145468025
+Eclaire Pistache,Perfume Eclaire Pistache Lattafa 100ML,199990,320000,37.5,,,2026-11-27,https://www.falabella.com.co/falabella-co/product/147838848/perfume-eclaire-pistache-lattafa-100ml/147838849
+The Kingdom Men,Perfume The Kingdom Men Lattafa 100ML,208990,399000,47.6,5.0,2,2026-11-27,https://www.falabella.com.co/falabella-co/product/140269402/perfume-the-kingdom-lattafa-100ml/140269403
+Al Qiam Silver,Perfume Al Qiam Silver Lattafa 100ml,209990,299000,29.8,4.8,12,2026-11-27,https://www.falabella.com.co/falabella-co/product/125949270/Perfume-Al-Qiam-Silver-Lattafa-100ml/125949271
+Mayar Cherry Intense,Perfume Mayar Cherry Intense Lattafa 100ML,219990,299000,26.4,4.4,8,2026-11-27,https://www.falabella.com.co/falabella-co/product/140324694/Perfume-Mayar-Cherry-Intense-Lattafa-100ML/140324695
+Nebras Elixir,Perfume Nebras Elixir Lattafa 100ML,219990,299000,26.4,5.0,1,2026-11-27,https://www.falabella.com.co/falabella-co/product/151814005/perfume-nebras-elixir-lattafa-100ml/151814006
+Petra,Perfume Petra Lattafa 100ML,241900,299000,19.1,5.0,6,2026-11-27,https://www.falabella.com.co/falabella-co/product/150276417/perfume-petra-lattafa-100ml/150276418
+Musamam White Intense,Perfume Musamam White Intense Lattafa,252990,299000,15.4,3.7,6,2026-11-27,https://www.falabella.com.co/falabella-co/product/141295235/Perfume-Musamam-White-Intense-Lattafa/141295236

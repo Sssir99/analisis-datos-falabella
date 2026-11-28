@@ -1,0 +1,28 @@
+name: Mantener el servicio activo
+
+# Render, en su plan gratuito, apaga el servicio cuando pasa un rato sin
+# visitas. Este flujo hace una peticion cada 13 minutos para que el servicio
+# siga encendido y el profesor pueda entrar en cualquier momento sin esperar.
+#
+# Nota: los horarios de GitHub Actions son en UTC y pueden atrasarse unos
+# minutos cuando hay mucha carga en la plataforma.
+
+on:
+  schedule:
+    - cron: "*/13 * * * *"
+  workflow_dispatch:
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hacer una peticion al servicio
+        run: |
+          if [ -z "${{ vars.URL_SERVICIO }}" ]; then
+            echo "Falta la variable URL_SERVICIO."
+            exit 1
+          fi
+          codigo=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "${{ vars.URL_SERVICIO }}/salud")
+          echo "El servicio respondio con HTTP $codigo"
+          test "$codigo" = "200"

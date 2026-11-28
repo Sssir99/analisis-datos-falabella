@@ -1,0 +1,50 @@
+name: Despliegue continuo
+
+# Se ejecuta despues de que la integracion continua (ci.yml) termina bien en la
+# rama main. Si las pruebas fallan, el despliegue NO corre: asi nunca se publica
+# una version rota.
+#
+# Render se conecta con el repositorio y le avisamos por un "deploy hook" (una
+# URL privada que se guarda en el secreto RENDER_DEPLOY_HOOK). Despues de
+# disparar el despliegue, el flujo espera a que el servicio responda.
+
+on:
+  workflow_run:
+    workflows: ["Integracion continua"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  desplegar:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Disparar el despliegue en Render
+        run: |
+          if [ -z "${{ secrets.RENDER_DEPLOY_HOOK }}" ]; then
+            # Sin el secreto no hay a donde desplegar (pasa antes de conectar Render)
+            echo "::notice::No hay secreto RENDER_DEPLOY_HOOK todavia; se omite el despliegue."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+          echo "Despliegue solicitado a Render."
+
+      - name: Esperar a que la pagina responda
+        run: |
+          if [ -z "${{ vars.URL_SERVICIO }}" ]; then
+            echo "No hay variable URL_SERVICIO; se omite la verificacion."
+            exit 0
+          fi
+          for intento in $(seq 1 20); do
+            codigo=$(curl -s -o /dev/null -w "%{http_code}" "${{ vars.URL_SERVICIO }}/salud")
+            echo "Intento $intento: HTTP $codigo"
+            if [ "$codigo" = "200" ]; then
+              echo "El servicio esta arriba: ${{ vars.URL_SERVICIO }}"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "El servicio no respondio a tiempo."
+          exit 1
