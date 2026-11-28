@@ -4,9 +4,10 @@ name: Integracion continua
 # Revisa el estilo del codigo y corre las pruebas automaticas en dos versiones
 # de Python, para asegurar que el proyecto funciona en ambas.
 
+# Se ejecuta en cada push (a cualquier rama) y en cada pull request hacia main.
+
 on:
   push:
-    branches: [main, "feature/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,10 +23,10 @@ jobs:
 
     steps:
       - name: Descargar el codigo del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Instalar Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
