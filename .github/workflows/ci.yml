@@ -4,9 +4,10 @@ name: Integracion continua
 # Revisa el estilo del codigo y corre las pruebas automaticas en dos versiones
 # de Python, para asegurar que el proyecto funciona en ambas.
 
+# Se ejecuta en cada push (a cualquier rama) y en cada pull request hacia main.
+
 on:
   push:
-    branches: [main, "feature/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:

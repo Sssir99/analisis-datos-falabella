@@ -126,7 +126,7 @@ El repositorio tiene tres flujos de trabajo en `.github/workflows/`. Los tres se
 
 | Flujo | Se ejecuta cuando | Qué hace |
 | --- | --- | --- |
-| `ci.yml` | Cada push a `main` o a una rama `feature/**`, y cada Pull Request | Revisa el estilo del código con `flake8` y corre las pruebas con `pytest`, en Python 3.11 y 3.13. |
+| `ci.yml` | Cada push a cualquier rama y cada Pull Request | Revisa el estilo del código con `flake8` y corre las pruebas con `pytest`, en Python 3.11 y 3.13. |
 | `deploy.yml` | Cuando `ci.yml` termina bien en `main` (o a mano) | Dispara el despliegue en Render y espera a que el servicio responda. |
 | `keepalive.yml` | Cada 13 minutos (cron) | Hace una petición a `/salud` para que el servicio no se apague por inactividad. |
 
@@ -135,7 +135,6 @@ El repositorio tiene tres flujos de trabajo en `.github/workflows/`. Los tres se
 ```yaml
 on:
   push:
-    branches: [main, "feature/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
