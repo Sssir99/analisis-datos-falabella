@@ -89,7 +89,7 @@
       .graficas { grid-template-columns: 1fr; }
     }
 
-    .caja-grafica { position: relative; }
+    .caja-grafica { position: relative; height: 300px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
@@ -161,8 +161,7 @@
     <h1>Precios de perfumes Lattafa en Falabella</h1>
     <p class="subtitulo">
       Datos extraídos con Selenium de falabella.com.co &middot;
-      Actualizado el {{ resumen.fecha }} &middot;
-      {{ resumen.productos }} productos
+      Actualizado el {{ resumen.fecha }}
     </p>
   </header>
 
@@ -196,7 +195,7 @@
   <div class="graficas">
     <section class="panel">
       <h2>Descuento y calificación</h2>
-      <p class="nota">Cada punto es un perfume. El tamaño depende del número de reseñas.</p>
+      <p class="nota">Cada punto es un perfume. El tamaño depende del número de reseñas; los perfumes sin calificación no aparecen.</p>
       <div class="caja-grafica">
         <canvas id="grafica-puntos" height="260"></canvas>
       </div>
@@ -318,6 +317,9 @@
       },
       scales: {
         x: {
+          // El eje termina un poco por encima del precio más alto, para no dejar
+          // tanto espacio vacío a la derecha
+          suggestedMax: Math.ceil(Math.max(...precios) / 50000) * 50000,
           ticks: { callback: (valor) => "$" + (valor / 1000) + "k" },
           grid: { color: "#eef0f4" }
         },
@@ -337,6 +339,7 @@
       }]
     },
     options: {
+      maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -372,6 +375,7 @@
     },
     options: {
       cutout: "55%",
+      maintainAspectRatio: false,
       plugins: {
         legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
       }

@@ -54,13 +54,18 @@ def cargar_datos():
 
 def resumen_de(df):
     # Numeros generales que se muestran arriba de las graficas
+    fecha = str(df["fecha_extraccion"].iloc[0]) if "fecha_extraccion" in df else ""
+    if len(fecha) == 10:  # pasa de 2026-11-27 a 27/11/2026
+        anio, mes, dia = fecha.split("-")
+        fecha = f"{dia}/{mes}/{anio}"
+
     return {
         "productos": int(len(df)),
         "precio_promedio": int(df["precio"].mean()),
         "precio_minimo": int(df["precio"].min()),
         "precio_maximo": int(df["precio"].max()),
         "descuento_promedio": round(float(df["descuento_%"].mean()), 1),
-        "fecha": str(df["fecha_extraccion"].iloc[0]) if "fecha_extraccion" in df else "",
+        "fecha": fecha,
     }
 
 
@@ -94,7 +99,18 @@ def inicio():
 
     # Grafica de torta: cuantos perfumes hay en cada rango de precio
     conteo = Counter(df["rango"])
-    rangos = [nombre for _, _, nombre in RANGOS]
+
+    # En la grafica de puntos solo entran los perfumes que tienen calificacion
+    puntos = [
+        {
+            "x": fila["descuento_%"],
+            "y": fila["calificacion"],
+            "r": min(20, 3 + fila["resenas"] ** 0.5 / 3),
+            "nombre": fila["etiqueta"],
+        }
+        for fila in tabla
+        if fila["calificacion"] is not None
+    ]
 
     return render_template(
         "index.html",
@@ -102,17 +118,10 @@ def inicio():
         tabla=tabla,
         etiquetas=[fila["etiqueta"] for fila in tabla],
         precios=[fila["precio"] for fila in tabla],
-        puntos=[
-            {
-                "x": fila["descuento_%"],
-                "y": fila["calificacion"],
-                "r": min(20, 3 + fila["resenas"] ** 0.5 / 3),
-                "nombre": fila["etiqueta"],
-            }
-            for fila in tabla
-        ],
-        rangos=rangos,
-        cantidades=[conteo.get(nombre, 0) for nombre in rangos],
+        puntos=puntos,
+        # En la torta solo entran los rangos que tienen productos
+        rangos=[f"{nombre} ({conteo[nombre]})" for _, _, nombre in RANGOS if conteo.get(nombre, 0) > 0],
+        cantidades=[conteo[nombre] for _, _, nombre in RANGOS if conteo.get(nombre, 0) > 0],
     )
 
 
@@ -142,4 +151,5 @@ def salud():
 
 if __name__ == "__main__":
     # En local se abre en http://127.0.0.1:5000
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=True)
+    modo_debug = os.environ.get("FLASK_DEBUG") == "1"
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=modo_debug)
