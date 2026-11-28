@@ -1,0 +1,11 @@
+# Dependencias de la aplicacion
+-r requirements.txt
+
+# Pruebas y revision de estilo (lo usan las pruebas automaticas de GitHub Actions)
+pytest
+flake8
+
+# Extraccion de datos con web scraping
+selenium
+beautifulsoup4
+requests
